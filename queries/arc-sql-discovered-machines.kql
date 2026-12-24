@@ -1,0 +1,5 @@
+// Machines with SQL discovered (useful denominator)
+resources
+| where type =~ 'microsoft.hybridcompute/machines'
+| where tostring(properties.mssqlDiscovered) == 'true'
+| count

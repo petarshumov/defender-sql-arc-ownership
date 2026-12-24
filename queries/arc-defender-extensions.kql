@@ -1,0 +1,9 @@
+// Arc extension census — note: filter by name/publisher, not only properties.type
+resources
+| where type =~ 'microsoft.hybridcompute/machines/extensions'
+| where name =~ 'MicrosoftDefenderForSQL'
+   or tostring(properties.publisher) =~ 'Microsoft.Azure.AzureDefenderForSQL'
+| project machine = tostring(split(id,'/')[8]),
+          state = tostring(properties.provisioningState),
+          version = tostring(properties.typeHandlerVersion),
+          autoUpgrade = tostring(properties.enableAutomaticUpgrade)

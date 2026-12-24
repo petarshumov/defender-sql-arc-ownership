@@ -1,0 +1,8 @@
+// SQL-on-Arc instances and Defender status
+resources
+| where type =~ 'microsoft.azurearcdata/sqlserverinstances'
+| project Id = tostring(id),
+          Name = tostring(name),
+          Machine = tostring(split(tostring(properties.containerResourceId),'/',8)),
+          DefStatus = tostring(properties.azureDefenderStatus),
+          DefUpdated = tostring(properties.azureDefenderStatusLastUpdated)
